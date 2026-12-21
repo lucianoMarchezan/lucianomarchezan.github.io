@@ -8,7 +8,7 @@
  *   1. Visitor picks a slot on /book/  -> this script creates a PENDING hold on your
  *      calendar (no guest added, so the visitor receives nothing yet) and emails YOU.
  *   2. You open the link in that email and press Confirm or Decline.
- *   3. Confirm -> the visitor is added as a guest, so Google Calendar sends them the invite.
+ *   3. Confirm -> the visitor is added as a guest via the Calendar API, which emails them the invite.
  *      Decline -> the hold is deleted and the visitor gets a short automated note.
  */
 
@@ -33,7 +33,7 @@ var CONFIG = {
   BLOCK_ON_ALL_DAY_EVENTS: true,   // treat all-day events (holiday, OOO...) as busy
 
   // Meeting details put in the invite
-  ZOOM_LINK: 'PASTE-YOUR-ZOOM-LINK-HERE',
+  ZOOM_LINK: 'https://york-ac-uk.zoom.us/j/94220595801?pwd=tbQqIZsKVCAWPFtZNDgMJ8LFdjaqrw.1',
   IN_PERSON_LOCATION: 'University of York, CSE/032',
 
   // Abuse limits
@@ -232,7 +232,14 @@ function decide(id, sig, decision) {
     ev.setDescription((mode === 'online' ? 'Online meeting. Zoom: ' + CONFIG.ZOOM_LINK : 'In-person meeting at: ' + CONFIG.IN_PERSON_LOCATION));
     ev.setColor(CalendarApp.EventColor.PALE_BLUE);
     ev.setTag('status', 'confirmed');
-    ev.addGuest(email);   // Google Calendar emails the invite to the visitor
+    // Add the guest through the Calendar API so Google also EMAILS the invite
+    // (CalendarApp.addGuest alone can add it silently). Needs the Calendar advanced service.
+    Calendar.Events.patch(
+      { attendees: [{ email: email, displayName: name }] },
+      'primary',
+      id.replace(/@google\.com$/, ''),
+      { sendUpdates: 'all' }
+    );
     return 'Confirmed. An invite was sent to ' + email + '.';
   }
   ev.deleteEvent();
@@ -261,4 +268,5 @@ function html_(body) { return HtmlService.createHtmlOutput('<div style="font-fam
 function authorize() {
   CalendarApp.getDefaultCalendar().getName();
   MailApp.getRemainingDailyQuota();
+  Calendar.CalendarList.list({ maxResults: 1 });   // needs the Calendar advanced service (see README)
 }
