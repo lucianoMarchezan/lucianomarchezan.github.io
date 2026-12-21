@@ -34,7 +34,7 @@ var CONFIG = {
 
   // Meeting details put in the invite
   ZOOM_LINK: 'PASTE-YOUR-ZOOM-LINK-HERE',
-  IN_PERSON_LOCATION: 'University of York, Department of Computer Science (exact room to follow)',
+  IN_PERSON_LOCATION: 'University of York, CSE/032',
 
   // Abuse limits
   MAX_REQUESTS_PER_EMAIL_PER_DAY: 3

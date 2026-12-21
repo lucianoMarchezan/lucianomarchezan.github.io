@@ -19,7 +19,7 @@ Pick a time below to request a 30-minute meeting with me, online (Zoom) or in pe
     <label>Format<br>
       <select name="mode">
         <option value="online">Online (Zoom)</option>
-        <option value="in-person">In person (University of York)</option>
+        <option value="in-person">In person (University of York, CSE/032)</option>
       </select>
     </label><br><br>
     <label>What would you like to discuss? (optional)<br>
@@ -32,10 +32,17 @@ Pick a time below to request a 30-minute meeting with me, online (Zoom) or in pe
 </div>
 
 <style>
+  #booking { --bk-bg:#192330; --bk-text:#e1e8f0; --bk-border:#334257; --bk-accent:#405977; }
   .bk-row { display:flex; flex-wrap:wrap; gap:.5em; margin:1em 0; }
-  .bk-row button { padding:.5em .9em; border:1px solid #bbb; border-radius:4px; background:#fff; cursor:pointer; font:inherit; }
-  .bk-row button:hover, .bk-row button.active { background:#2c5282; color:#fff; border-color:#2c5282; }
-  #bk-form input[type=text], #bk-form input[type=email], #bk-form select { width:100%; max-width:420px; padding:.4em; }
+  .bk-row button { padding:.5em .9em; border:1px solid var(--bk-border); border-radius:4px; background:var(--bk-bg); color:var(--bk-text); cursor:pointer; font:inherit; }
+  .bk-row button:hover, .bk-row button.active { background:var(--bk-accent); color:#fff; border-color:var(--bk-accent); }
+  #bk-form input[type=text], #bk-form input[type=email], #bk-form select, #bk-form textarea {
+    width:100%; max-width:420px; padding:.5em; box-sizing:border-box;
+    background:var(--bk-bg); color:var(--bk-text); border:1px solid var(--bk-border); border-radius:4px; font:inherit;
+  }
+  #bk-form textarea { max-width:100%; }
+  #bk-form input:focus, #bk-form select:focus, #bk-form textarea:focus { outline:2px solid var(--bk-accent); }
+  #bk-form option { background:var(--bk-bg); color:var(--bk-text); }
 </style>
 
 <script>
