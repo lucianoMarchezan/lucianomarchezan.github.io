@@ -40,7 +40,7 @@ Pick a time below to request a 30-minute meeting with me, online (Zoom) or in pe
 
 <script>
 (function () {
-  // Paste your deployed Apps Script web app URL here (ends in /exec). See _booking/README.md
+  /* Deployed Apps Script web app URL (ends in /exec). See _booking/README.md */
   var API = "https://script.google.com/macros/s/AKfycbwucd_u1OeusvTJJ2L8UYZL54D6wF9zHH0z2C_yrxvsdw1U9aCyGMw1XpmZmmJ9i0RWqg/exec";
 
   var $ = function (id) { return document.getElementById(id); };
