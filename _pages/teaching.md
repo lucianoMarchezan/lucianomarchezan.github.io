@@ -9,22 +9,42 @@ author_profile: true
 
 ## University of York
 
-<div class="list__item">
-  <article class="archive__item">
-    <h3 class="archive__item-title" style="margin-top:0">
-      <a href="https://www.york.ac.uk/students/studying/manage/programmes/module-catalogue/module/COM00071H/2026-27" target="_blank" rel="noopener noreferrer">COM00071H Engineering LLM-Based Agents &amp; Applications</a>
-    </h3>
-    <p>Module (20 credits), <i>Department of Computer Science</i>, Semester 2, 2026-27</p>
-  </article>
-</div>
+### <a href="https://www.york.ac.uk/students/studying/manage/programmes/module-catalogue/module/COM00071H/2026-27" target="_blank" rel="noopener noreferrer">COM00071H Engineering LLM-Based Agents &amp; Applications</a>
 
-## Johannes Kepler University Linz (JKU), 2020-2025
+Module (20 credits), Department of Computer Science, Semester 2. **2027 - present**
 
-{% for post in site.teaching reversed %}
-<div class="list__item">
-  <article class="archive__item">
-    <h3 class="archive__item-title" style="margin-top:0">{{ post.title }}</h3>
-    <p>{{ post.type }}, <i>{{ post.venue }}</i>, {{ post.date | date: "%Y" }}</p>
-  </article>
-</div>
-{% endfor %}
+## Johannes Kepler University Linz (JKU)
+
+*Institute of Software Systems Engineering, Linz, Austria*
+
+### Software Engineering (Exercises)
+
+Bachelor's course (3 credits). **2021 - 2025**
+
+Groups taught (course numbers):
+- 343.001
+- 343.004
+- 343.302
+- 343.309
+
+### Seminar in Software Engineering (343.006)
+
+Master's course (3 credits). **2021 - 2025**
+
+Topics:
+- Recommendation Systems for Software Engineering
+- Software Modernization
+- AI-driven Software Systems
+- History and Evolution of Software Artifacts
+
+### Engineering of AI-intensive Systems (343.350)
+
+Master's course (3 credits). **2023 - 2025**
+
+### Model-driven Engineering (343.008)
+
+Master's course (3 credits). **2023 - 2025**
+
+### Techniques of Presentation and Team Work (343.301)
+
+Bachelor's course (3 credits). **2023 - 2025**
