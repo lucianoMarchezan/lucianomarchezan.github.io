@@ -1,0 +1,46 @@
+# Teaching shown on /teaching/ (rendered by _pages/teaching.md).
+# Add or edit a course here. Leave "end" out for a course that is still current.
+# Optional per course: url (opens in a new tab), list_label + list (groups, topics...).
+
+- institution: "University of York"
+  courses:
+    - title: "COM00071H Engineering LLM-Based Agents & Applications"
+      url: "https://www.york.ac.uk/students/studying/manage/programmes/module-catalogue/module/COM00071H/2026-27"
+      details: "Module (20 credits), Department of Computer Science, Semester 2"
+      start: 2027
+
+- institution: "Johannes Kepler University Linz (JKU)"
+  subtitle: "Institute of Software Systems Engineering, Linz, Austria"
+  courses:
+    - title: "Software Engineering (Exercises)"
+      details: "Bachelor's course (3 credits)"
+      start: 2021
+      end: 2025
+      list_label: "Groups taught (course numbers):"
+      list: ["343.001", "343.004", "343.302", "343.309"]
+
+    - title: "Seminar in Software Engineering (343.006)"
+      details: "Master's course (3 credits)"
+      start: 2021
+      end: 2025
+      list_label: "Topics:"
+      list:
+        - "Recommendation Systems for Software Engineering"
+        - "Software Modernization"
+        - "AI-driven Software Systems"
+        - "History and Evolution of Software Artifacts"
+
+    - title: "Engineering of AI-intensive Systems (343.350)"
+      details: "Master's course (3 credits)"
+      start: 2023
+      end: 2025
+
+    - title: "Model-driven Engineering (343.008)"
+      details: "Master's course (3 credits)"
+      start: 2023
+      end: 2025
+
+    - title: "Techniques of Presentation and Team Work (343.301)"
+      details: "Bachelor's course (3 credits)"
+      start: 2023
+      end: 2025

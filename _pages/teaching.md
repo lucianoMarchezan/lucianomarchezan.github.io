@@ -7,44 +7,24 @@ author_profile: true
 
 {% include base_path %}
 
-## University of York
+{% comment %} Content lives in _data/teaching.yml {% endcomment %}
+{% for inst in site.data.teaching %}
+## {{ inst.institution }}
 
-### <a href="https://www.york.ac.uk/students/studying/manage/programmes/module-catalogue/module/COM00071H/2026-27" target="_blank" rel="noopener noreferrer">COM00071H Engineering LLM-Based Agents &amp; Applications</a>
+{% if inst.subtitle %}*{{ inst.subtitle }}*{% endif %}
 
-Module (20 credits), Department of Computer Science, Semester 2. **2027 - present**
+{% for c in inst.courses %}
+{% if c.url %}### [{{ c.title }}]({{ c.url }}){:target="_blank" rel="noopener noreferrer"}{% else %}### {{ c.title }}{% endif %}
 
-## Johannes Kepler University Linz (JKU)
+{{ c.details }}. **{{ c.start }} - {{ c.end | default: "present" }}**
 
-*Institute of Software Systems Engineering, Linz, Austria*
+{% if c.list %}
+{{ c.list_label }}
 
-### Software Engineering (Exercises)
+{% for item in c.list -%}
+- {{ item }}
+{% endfor %}
+{% endif %}
 
-Bachelor's course (3 credits). **2021 - 2025**
-
-Groups taught (course numbers):
-- 343.001
-- 343.004
-- 343.302
-- 343.309
-
-### Seminar in Software Engineering (343.006)
-
-Master's course (3 credits). **2021 - 2025**
-
-Topics:
-- Recommendation Systems for Software Engineering
-- Software Modernization
-- AI-driven Software Systems
-- History and Evolution of Software Artifacts
-
-### Engineering of AI-intensive Systems (343.350)
-
-Master's course (3 credits). **2023 - 2025**
-
-### Model-driven Engineering (343.008)
-
-Master's course (3 credits). **2023 - 2025**
-
-### Techniques of Presentation and Team Work (343.301)
-
-Bachelor's course (3 credits). **2023 - 2025**
+{% endfor %}
+{% endfor %}
